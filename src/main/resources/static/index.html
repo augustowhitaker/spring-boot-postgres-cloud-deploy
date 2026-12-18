@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rifa</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .links-rifas { display: flex; flex-direction: column; gap: 20px; margin: 30px 0; }
+        .link-rifa {
+            display: block; padding: 20px; border: 2px solid var(--gold-old);
+            border-radius: 8px; text-decoration: none; color: var(--text-dark);
+            transition: all 0.3s; background: #fff;
+        }
+        .link-rifa:hover { border-color: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(140,114,57,0.15); }
+        .link-rifa h3 { color: var(--gold-dark); font-size: 18px; letter-spacing: 2px; font-weight: 400; text-transform: uppercase; margin-bottom: 5px; }
+        .link-rifa p { font-size: 13px; color: #888; font-style: italic; }
+        .link-rifa img { width: 100%; height: 180px; object-fit: contain; margin-top: 12px; background: #fdfbf7; border-radius: 4px; }
+        .seta { font-size: 24px; color: var(--gold-old); margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="rifa-container">
+        <div class="ornamento-topo">⚜</div>
+        <h1 class="titulo">Rifa</h1>
+
+        <div class="divisor"></div>
+
+        <div class="preco-tag">
+            <p class="preco-label">Valor do Bilhete</p>
+            <p class="preco-valor">R$ 5,00</p>
+        </div>
+
+        <p style="color:#888; font-style:italic; margin: 20px 0 10px; font-size:14px;">Escolha sua rifa:</p>
+
+        <div class="links-rifas">
+            <a href="/airfryer" class="link-rifa">
+                <h3>Airfryer</h3>
+                <img src="airfryer_frente.jpg" alt="Airfryer">
+                <div class="seta">→</div>
+            </a>
+            <a href="/secador" class="link-rifa">
+                <h3>Secador Profissional</h3>
+                <img src="secador_de_cabelo.jpg" alt="Secador">
+                <div class="seta">→</div>
+            </a>
+        </div>
+
+        <p class="rodape">Boa sorte!</p>
+    </div>
+</body>
+</html>

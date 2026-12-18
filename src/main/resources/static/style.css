@@ -1,0 +1,505 @@
+/* --- PALETA DE CORES E IDENTIDADE VISUAL --- */
+:root {
+    --bg-color: #fcfbf7;      /* Bege papel antigo */
+    --card-bg: #ffffff;
+    --gold-old: #b5995b;      /* Dourado fosco */
+    --gold-dark: #8c7239;     /* Dourado profundo */
+    --text-dark: #33302a;
+    --border-gold: rgba(181, 153, 91, 0.4);
+    --font-serif: 'Times New Roman', Times, serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 15px;
+    font-family: var(--font-serif);
+}
+
+/* --- CONTAINER COM MOLDURA CLÁSSICA --- */
+.rifa-container {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    padding: 45px 25px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(140, 114, 57, 0.1);
+    border-radius: 2px; /* Bordas mais retas são mais elegantes */
+    margin-top: 20px;
+}
+
+/* Moldura interna dupla */
+.rifa-container::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid var(--gold-old);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* --- ORNAMENTOS --- */
+.ornamento-topo {
+    color: var(--gold-old);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.titulo {
+    font-size: clamp(38px, 12vw, 54px);
+    font-weight: 300;
+    letter-spacing: 8px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.divisor {
+    width: 80px;
+    height: 1px;
+    background-color: var(--gold-old);
+    margin: 25px auto;
+    position: relative;
+}
+
+.divisor::after {
+    content: '♦';
+    color: var(--gold-old);
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-bg);
+    padding: 0 6px;
+    font-size: 12px;
+}
+
+/* --- GRADE DE NÚMEROS ESTILIZADA --- */
+.secao-numeros {
+    margin: 35px 0;
+}
+
+.instrucao {
+    font-size: 14px;
+    font-style: italic;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.grid-numeros {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #f2f2f2;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.numero {
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-gold);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: transparent;
+    color: var(--text-dark);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.numero:hover:not(.bloqueado) {
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+.numero.selecionado {
+    background-color: var(--gold-old);
+    border-color: var(--gold-old);
+    color: #fff;
+}
+
+.numero.bloqueado {
+    background-color: #f5f5f5;
+    border-color: #eee;
+    color: #ccc;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.resumo-selecao {
+    font-size: 14px;
+    color: var(--gold-dark);
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* --- FORMULÁRIO --- */
+.area-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.area-cadastro input {
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid var(--border-gold);
+    background: transparent;
+    font-size: 16px;
+    font-family: var(--font-serif);
+    color: var(--text-dark);
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.area-cadastro input:focus {
+    border-bottom-color: var(--gold-dark);
+}
+
+.area-cadastro input::placeholder {
+    color: #bbb;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* --- BOTÕES --- */
+.btn-comprar {
+    background-color: transparent;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold-dark);
+    padding: 15px 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: var(--font-serif);
+    font-weight: bold;
+}
+
+.btn-comprar:hover {
+    background-color: var(--gold-dark);
+    color: #fff;
+}
+
+/* --- CHECKOUT --- */
+.checkout-pix {
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+.qr-container {
+    background: white;
+    padding: 15px;
+    border: 1px solid var(--border-gold);
+    margin: 20px auto;
+    width: 170px;
+}
+
+.btn-whatsapp {
+    background-color: var(--text-dark);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    width: 100%;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    margin-top: 15px;
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--gold-dark);
+}
+
+.btn-copiar {
+    background: var(--gold-old);
+    border: none;
+    color: #fff;
+    padding: 6px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    border-radius: 4px;
+    transition: all 0.3s;
+    margin-left: 8px;
+    letter-spacing: 0.5px;
+}
+.btn-copiar:hover {
+    background: var(--gold-dark);
+}
+.btn-copiar:active {
+    transform: scale(0.95);
+}
+
+.rodape {
+    margin-top: 40px;
+    font-style: italic;
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.hidden { display: none; }
+#chave-pix { word-break: break-all; }
+
+@media (max-width: 480px) {
+  .btn-copiar { margin-left: 0; margin-top: 6px; display: block; width: 100%; }
+}
+
+/* --- GALERIA DE PRÊMIOS --- */
+.premios-galeria {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 0 10px;
+}
+
+.premio-item {
+    flex: 1;
+    max-width: 180px;
+    position: relative;
+    border: 1px solid var(--border-gold);
+    padding: 5px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.premio-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.premio-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover; /* Garante que as fotos fiquem do mesmo tamanho */
+    display: block;
+}
+
+.premio-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold-dark);
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+
+/* --- CORREÇÃO DA GALERIA --- */
+.premios-galeria {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+.premio-item {
+    width: 140px; /* Tamanho fixo para não ocupar a tela toda */
+    height: 180px;
+    border: 1px solid #b5995b;
+    background: white;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.premio-item img {
+    width: 100%;
+    height: 120px; /* Força a altura da imagem */
+    object-fit: contain; /* Mostra a foto inteira sem cortar e sem esticar */
+    background: #fdfbf7;
+}
+
+.premio-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #8c7239;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/* --- BOTÃO VOLTAR --- */
+.btn-voltar {
+    display: inline-block; color: var(--gold-old); text-decoration: none;
+    font-size: 13px; letter-spacing: 1px; margin-bottom: 5px;
+    transition: opacity 0.3s; position: relative; z-index: 1;
+}
+.btn-voltar:hover { opacity: 0.7; }
+
+/* --- BOTÃO VER PRÊMIOS --- */
+.btn-premios {
+    background: transparent;
+    border: 1px solid var(--gold-old);
+    color: var(--gold-dark);
+    padding: 10px 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 20px auto;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.btn-premios:hover {
+    background: var(--gold-old);
+    color: white;
+}
+
+/* --- MODAL (JANELA DE FOTOS) --- */
+.modal-premios {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #fcfbf7;
+    margin: 10% auto;
+    padding: 20px;
+    border: 2px solid var(--gold-old);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    border-radius: 4px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--gold-dark);
+}
+
+.modal-fotos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.modal-item img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    background: white;
+}
+
+.modal-item p {
+    margin-top: 8px;
+    font-weight: bold;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+
+/* --- AJUSTE PRÊMIO TEXTO --- */
+.premio-anuncio {
+    margin: 15px 0 5px 0;
+    color: var(--gold-dark);
+    font-weight: bold;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
+
+/* --- BOTÃO CLEAN --- */
+.btn-premios {
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--gold-old);
+    color: var(--gold-dark);
+    padding: 5px 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: opacity 0.3s;
+}
+
+/* --- MODAL MOBILE OPTIMIZED --- */
+.modal-premios {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    overflow-y: auto; /* Permite rolar se a foto for alta */
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 25px 15px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.modal-fotos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.modal-item img {
+    width: 100%;
+    height: auto;
+    max-height: 350px; /* Aumentado para ver detalhes */
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.modal-item p {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

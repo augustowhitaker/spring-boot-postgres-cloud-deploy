@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rifa Secador</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <meta name="rifa-id" content="2">
+</head>
+<body>
+    <div class="rifa-container">
+        <div id="banner-ganhador" class="hidden" style="background: #b8860b; color: white; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 2px solid gold; text-align: center;">
+            <h3 style="margin: 0; font-size: 1.1em;">TEMOS UM GANHADOR!</h3>
+            <div style="font-size: 2em; font-weight: bold; margin: 10px 0;">Número <span id="vencedor-num">--</span></div>
+            <div id="vencedor-nome" style="font-size: 1.3em; text-transform: uppercase; font-weight: bold;">--</div>
+        </div>
+
+        <a href="/" class="btn-voltar">← Voltar</a>
+        <div class="ornamento-topo">⚜</div>
+        <h1 class="titulo">Rifa</h1>
+
+        <div class="premio-anuncio">Secador Profissional</div>
+        <button class="btn-premios" onclick="abrirModal()">Ver foto do prêmio</button>
+
+        <div class="divisor"></div>
+
+        <div class="preco-tag">
+            <p class="preco-label">Valor do Bilhete</p>
+            <p class="preco-valor">R$ 5,00</p>
+        </div>
+
+        <div class="secao-numeros">
+            <div id="grid-numeros" class="grid-numeros"></div>
+            <p id="resumo-selecao" class="resumo-selecao">Nenhum número selecionado</p>
+        </div>
+
+        <div class="area-cadastro">
+            <input type="text" id="nome" placeholder="Seu Nome Completo">
+            <input type="tel" id="whatsapp" placeholder="Seu WhatsApp">
+        </div>
+
+        <button class="btn-comprar" onclick="finalizarReserva()">Adquirir Bilhete(s)</button>
+
+        <div id="checkout-pix" class="checkout-pix hidden">
+            <div class="divisor"></div>
+            <h3>Pagamento PIX</h3>
+            <p>Chave: <strong id="chave-pix">—</strong> <button class="btn-copiar" onclick="copiarChavePix()">Copiar</button></p>
+            <p>Valor Total: <span id="valor-total">R$ 0,00</span></p>
+            <button class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar Comprovante via WhatsApp</button>
+        </div>
+
+        <p class="rodape">Boa sorte!</p>
+    </div>
+
+    <div id="modalPremios" class="modal-premios" onclick="fecharModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 style="color: var(--gold-dark); margin-bottom: 20px;">Prêmio</h3>
+            <div class="modal-fotos">
+                <div class="modal-item">
+                    <img src="secador_de_cabelo.jpg" alt="Secador">
+                    <p>Secador Profissional</p>
+                </div>
+            </div>
+            <button class="btn-comprar" style="margin-top: 30px; width: 100%;" onclick="fecharModal()">Voltar</button>
+        </div>
+    </div>
+
+    <script>
+        const RIFA_ID = 2;
+        const RIFA_NOME = 'Secador Profissional';
+    </script>
+    <script src="script.js?v=2"></script>
+    <script>
+        function abrirModal() { 
+            document.getElementById('modalPremios').style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+        function fecharModal() { 
+            document.getElementById('modalPremios').style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Admin</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .admin-container { max-width: 800px; margin: 0 auto; }
+    #login-box {
+      max-width: 400px; margin: 100px auto;
+      background: white; border-radius: 12px;
+      padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    #login-box input {
+      width: 100%; padding: 12px;
+      border: 1px solid #ddd; border-radius: 8px;
+      margin-bottom: 15px; font-size: 16px; box-sizing: border-box;
+    }
+    .btn {
+      color: white; border: none; padding: 12px 25px;
+      border-radius: 25px; cursor: pointer; font-weight: bold;
+      font-size: 14px; transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-pagar { background: #28a745; }
+    .btn-cancelar { background: #dc3545; }
+    .btn-sortear { background: #b8860b; }
+    .btn-sair {
+      background: none; border: 1px solid #ccc; color: #666;
+      padding: 8px 15px; border-radius: 20px; cursor: pointer;
+      float: right; font-size: 12px;
+    }
+    .rifa-tabs {
+      display: flex; gap: 10px; margin-bottom: 20px;
+    }
+    .rifa-tab {
+      flex: 1; padding: 12px; background: white;
+      border: 2px solid #b8860b; border-radius: 10px;
+      cursor: pointer; font-size: 14px; font-weight: bold;
+      color: #b8860b; text-align: center; transition: all 0.3s;
+    }
+    .rifa-tab.active { background: #b8860b; color: white; }
+    .stats { display: flex; gap: 20px; margin-bottom: 30px; }
+    .stat {
+      background: white; border-radius: 10px; padding: 15px;
+      flex: 1; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .stat span { display: block; font-size: 13px; color: #666; margin-bottom: 5px; }
+    .stat strong { font-size: 24px; color: #b8860b; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+    .tab {
+      flex: 1; padding: 12px; background: white; border: 2px solid #ddd;
+      border-radius: 10px; cursor: pointer; font-size: 14px;
+      font-weight: bold; color: #666; text-align: center;
+      transition: all 0.3s;
+    }
+    .tab.active { border-color: #b8860b; color: #b8860b; background: #fff9e6; }
+    .card {
+      background: white; border-radius: 10px; padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;
+      border-left: 5px solid #b8860b;
+    }
+    .card-numeros {
+      font-size: 18px; font-weight: bold; color: #b8860b;
+      background: #fff9e6; padding: 5px 10px; border-radius: 5px;
+      display: inline-block; margin-bottom: 10px;
+    }
+    .card-info { font-size: 15px; line-height: 1.8; margin-top: 10px; }
+    .card-label { font-weight: bold; color: #555; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+
+    <div id="login-box">
+      <h2 style="color:#b8860b;">Painel da Rifa</h2>
+      <p style="color:#888; font-size:14px; margin-bottom:25px;">Digite a senha para administrar</p>
+      <input type="password" id="admin-password-input" placeholder="Senha">
+      <button class="btn btn-sortear" onclick="login()">Entrar</button>
+    </div>
+
+    <div id="painel" class="hidden">
+      <button class="btn-sair" onclick="logout()">Sair</button>
+      <h1 style="color:#b8860b; margin-top:0;">Painel de Controle</h1>
+
+      <div id="rifa-tabs" class="rifa-tabs"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <span>Aguardando Pagamento</span>
+          <strong id="count-reservado">0</strong>
+        </div>
+        <div class="stat">
+          <span>Pagos</span>
+          <strong id="count-comprado">0</strong>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="reservado" onclick="mudarAba('reservado')">Aguardando</div>
+        <div class="tab" data-tab="comprado" onclick="mudarAba('comprado')">Confirmados</div>
+        <div class="tab" data-tab="sorteio" onclick="mudarAba('sorteio')">Sortear</div>
+      </div>
+
+      <div id="listagem"></div>
+    </div>
+  </div>
+
+  <script>
+    let token = sessionStorage.getItem('adminToken');
+    let abaAtual = 'reservado';
+    let rifaAtual = 1;
+    let rifas = {};
+
+    function login() {
+      token = document.getElementById('admin-password-input').value;
+
+      fetch('/api/admin/reservas', {
+        headers: { 'x-admin-token': token }
+      }).then(r => {
+        if (r.ok) {
+          sessionStorage.setItem('adminToken', token);
+          document.getElementById('login-box').classList.add('hidden');
+          document.getElementById('painel').classList.remove('hidden');
+          carregarRifas();
+        } else {
+          alert('Senha incorreta!');
+        }
+      });
+    }
+
+    function logout() {
+      sessionStorage.removeItem('adminToken');
+      location.reload();
+    }
+
+    async function carregarRifas() {
+      const res = await fetch('/api/rifas');
+      rifas = {};
+      (await res.json()).forEach(r => { rifas[r.id] = r; });
+      montarRifaTabs();
+      carregar();
+    }
+
+    function montarRifaTabs() {
+      const container = document.getElementById('rifa-tabs');
+      container.innerHTML = '';
+      Object.values(rifas).forEach(r => {
+        const btn = document.createElement('button');
+        btn.className = 'rifa-tab' + (r.id === rifaAtual ? ' active' : '');
+        btn.textContent = r.premio;
+        btn.onclick = () => mudarRifa(r.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function mudarRifa(id) {
+      rifaAtual = id;
+      document.querySelectorAll('.rifa-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.rifa-tab')[id - 1].classList.add('active');
+      carregar();
+    }
+
+    function mudarAba(aba) {
+      abaAtual = aba;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelector(`[data-tab="${aba}"]`).classList.add('active');
+      renderizar();
+    }
+
+    async function carregar() {
+      const res = await fetch(`/api/admin/reservas?rifa_id=${rifaAtual}`, {
+        headers: { 'x-admin-token': token }
+      });
+
+      window._reservas = await res.json();
+
+      let r = 0, c = 0;
+      window._reservas.forEach(n => {
+        if (n.status === 'reservado') r++;
+        else c++;
+      });
+
+      document.getElementById('count-reservado').textContent = r;
+      document.getElementById('count-comprado').textContent = c;
+
+      renderizar();
+    }
+
+    function renderizar() {
+      const listagem = document.getElementById('listagem');
+
+      if (abaAtual === 'sorteio') {
+        renderizarSorteio();
+        return;
+      }
+
+      const dados = (window._reservas || []).filter(n => n.status === abaAtual);
+
+      if (dados.length === 0) {
+        const msg = abaAtual === 'reservado'
+          ? 'Nenhum aguardando pagamento.'
+          : 'Nenhum pagamento confirmado.';
+        listagem.innerHTML = `<div class="card">${msg}</div>`;
+        return;
+      }
+
+      const grupos = {};
+      dados.forEach(n => {
+        const chave = `${n.nome.toLowerCase()}_${n.whatsapp}`;
+        if (!grupos[chave]) {
+          grupos[chave] = { nome: n.nome, whatsapp: n.whatsapp, numeros: [], status: n.status };
+        }
+        grupos[chave].numeros.push(String(n.id).padStart(2, '0'));
+      });
+
+      let html = '';
+      Object.values(grupos).forEach(g => {
+        html += `
+          <div class="card">
+            <div class="card-numeros">Números: ${g.numeros.sort().join(', ')}</div>
+            <div class="card-info">
+              <div><span class="card-label">Nome:</span> ${g.nome}</div>
+              <div><span class="card-label">WhatsApp:</span> ${g.whatsapp}</div>
+            </div>
+            ${abaAtual === 'reservado'
+              ? `<div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+                  <button class="btn btn-pagar" style="flex:1;"
+                    onclick="confirmar([${g.numeros.join(',')}])">
+                    Pagamento Confirmado
+                  </button>
+                  <button class="btn btn-cancelar" style="flex:1;"
+                    onclick="cancelar([${g.numeros.join(',')}])">
+                    Cancelar (volta pra rifa)
+                  </button>
+                 </div>`
+              : ''}
+          </div>`;
+      });
+
+      listagem.innerHTML = html;
+    }
+
+    function nomeRifa() {
+      const r = rifas[rifaAtual];
+      return r ? r.premio : 'Rifa';
+    }
+
+    async function renderizarSorteio() {
+      const listagem = document.getElementById('listagem');
+      const resG = await fetch(`/api/ganhador?rifa_id=${rifaAtual}`);
+      const g = await resG.json();
+
+      listagem.innerHTML = `
+        <div class="card" style="text-align:center; padding:40px;">
+          <div style="font-size:14px; color:#888; text-transform:uppercase; letter-spacing:2px; margin-bottom:5px;">${nomeRifa()}</div>
+
+          ${g ? `
+            <h2 style="color:#b8860b;">Temos um ganhador!</h2>
+            <div style="margin-top:25px;">
+              <div style="font-size:14px; color:#888;">Número vencedor</div>
+              <div style="font-size:60px; font-weight:bold; color:#b8860b; margin:10px 0;">
+                ${String(g.id).padStart(2,'0')}
+              </div>
+              <div style="font-size:20px; font-weight:bold; text-transform:uppercase;">${g.nome}</div>
+              <div style="font-size:16px; color:#666; margin-top:5px;">${g.whatsapp}</div>
+              <button class="btn btn-cancelar" onclick="limparSorteio()" style="margin-top:30px;">
+                Sortear Novamente
+              </button>
+            </div>
+          ` : `
+            <h2 style="color:#b8860b;">Realizar Sorteio</h2>
+            <p style="color:#888; margin:20px 0;">
+              Sorteia um ganhador entre os números pagos.
+            </p>
+            <button class="btn btn-sortear" onclick="realizarSorteio()" style="font-size:18px; padding:15px 40px;">
+              SORTEAR AGORA
+            </button>
+          `}
+        </div>`;
+    }
+
+    async function realizarSorteio() {
+      if (!confirm('Confirmar sorteio? Só números pagos participam.')) return;
+
+      const res = await fetch('/api/admin/sortear', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        body: JSON.stringify({ rifa_id: rifaAtual })
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        alert(data.erro);
+      }
+      carregar();
+    }
+
+    async function limparSorteio() {
+      if (!confirm('Limpar o ganhador para sortear de novo?')) return;
+
+      await fetch('/api/admin/limpar-sorteio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        body: JSON.stringify({ rifa_id: rifaAtual })
+      });
+      carregar();
+    }
+
+    async function confirmar(numeros) {
+      if (!confirm('Confirmar pagamento?')) return;
+
+      await fetch('/api/admin/confirmar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        body: JSON.stringify({ rifa_id: rifaAtual, numeros })
+      });
+      carregar();
+    }
+
+    async function cancelar(numeros) {
+      if (!confirm('Cancelar reserva? Os números voltam a ficar disponíveis.')) return;
+
+      await fetch('/api/admin/cancelar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        body: JSON.stringify({ rifa_id: rifaAtual, numeros })
+      });
+      carregar();
+    }
+
+    if (token) {
+      document.getElementById('login-box').classList.add('hidden');
+      document.getElementById('painel').classList.remove('hidden');
+      carregarRifas();
+    }
+  </script>
+</body>
+</html>
